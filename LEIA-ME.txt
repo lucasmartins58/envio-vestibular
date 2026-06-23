@@ -1,0 +1,110 @@
+=====================================================
+  ENVIO DE MENSAGENS - VESTIBULAR (WhatsApp)
+  Passo a passo
+=====================================================
+
+O QUE VOCÊ TEM NESTA PASTA
+  - enviar.js     -> o programa
+  - package.json  -> lista o que precisa instalar
+  - LEIA-ME.txt   -> este arquivo
+  Falta só você colocar aqui a sua planilha com o nome: contatos.xlsx
+
+
+-----------------------------------------------------
+PASSO 1 - INSTALAR O NODE.JS (só uma vez na vida)
+-----------------------------------------------------
+  Baixe e instale a versão LTS em: https://nodejs.org
+  Para conferir se instalou, abra o terminal e digite:
+      node -v
+  Tem que aparecer um número de versão (ex: v20.x).
+
+
+-----------------------------------------------------
+PASSO 2 - COLOCAR A PLANILHA NA PASTA
+-----------------------------------------------------
+  Copie sua planilha para esta mesma pasta e renomeie para:
+      contatos.xlsx
+  (toda vez que você atualizar a planilha, é só substituir
+   esse arquivo por uma versão nova com o mesmo nome)
+
+
+-----------------------------------------------------
+PASSO 3 - INSTALAR AS DEPENDÊNCIAS (só uma vez)
+-----------------------------------------------------
+  Abra o terminal NESTA pasta e rode:
+      npm install
+  Vai baixar o whatsapp-web.js e o resto. Demora um pouco
+  na primeira vez porque baixa um navegador interno.
+
+
+-----------------------------------------------------
+PASSO 4 - CADASTRAR AS DATAS E AS MENSAGENS
+-----------------------------------------------------
+  Abra o arquivo enviar.js num editor de texto.
+  No topo tem um bloco chamado CAMPANHA. Troque as datas
+  e os textos pelos seus. Exemplo:
+
+      const CAMPANHA = {
+        '2026-06-16': `Olá {primeiro_nome}! mensagem do dia 1`,
+        '2026-06-19': `Oi {primeiro_nome}! mensagem do dia 2`,
+      };
+
+  - A data vai no formato AAAA-MM-DD.
+  - {primeiro_nome} vira o primeiro nome do contato.
+  - {nome} vira o nome completo.
+  - Pode escrever em várias linhas usando crase (`).
+
+
+-----------------------------------------------------
+PASSO 5 - TESTAR SEM ENVIAR (recomendado)
+-----------------------------------------------------
+  No terminal, rode:
+      node enviar.js --simular
+
+  Ele mostra quantos contatos válidos tem, os números que
+  ajustou, os inválidos, uma prévia da mensagem e a lista de
+  quem receberia. NÃO envia nada. Use pra conferir tudo.
+
+
+-----------------------------------------------------
+PASSO 6 - ENVIAR DE VERDADE (no dia do disparo)
+-----------------------------------------------------
+  No dia certo, rode:
+      node enviar.js
+
+  - Na PRIMEIRA vez vai aparecer um QR Code no terminal.
+    No celular: WhatsApp > Aparelhos conectados >
+    Conectar aparelho > escaneia o QR. (Só na primeira vez;
+    depois ele lembra o login.)
+  - Ele envia a mensagem da DATA DE HOJE para todos da
+    planilha, com uma pausa entre cada envio.
+  - No fim gera um arquivo relatorio_DATA.csv com o resultado.
+
+  Se quiser forçar a mensagem de uma data específica:
+      node enviar.js 2026-06-16
+
+
+-----------------------------------------------------
+COMO FUNCIONA A LÓGICA (importante)
+-----------------------------------------------------
+  - A mensagem é ligada à DATA, não à pessoa.
+  - No dia do envio, a mensagem daquele dia vai para TODOS
+    que estão na planilha naquele momento (antigos + novos).
+  - Quem já recebeu a mensagem daquela data é pulado (não
+    recebe duas vezes). Isso fica guardado no arquivo
+    enviados.json - NÃO apague esse arquivo durante a campanha.
+  - Quem entrou depois NÃO recebe as mensagens das datas
+    anteriores. Entra no fluxo a partir da mensagem do dia.
+
+
+-----------------------------------------------------
+DICAS / PROBLEMAS COMUNS
+-----------------------------------------------------
+  - Se o script travar no meio, é só rodar de novo: ele
+    continua de onde parou (não reenvia pra quem já recebeu).
+  - Números sem DDD: o script assume DDD 64. Se tiver gente
+    de outra cidade, confira na lista que ele mostra.
+  - Mantenha o celular com internet enquanto envia.
+  - Não exagere no volume nem mande textos idênticos de forma
+    muito agressiva, pra não correr risco de bloqueio do número.
+  - O e-mail das últimas datas ainda vai ser adicionado depois.
